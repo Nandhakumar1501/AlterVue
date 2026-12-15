@@ -1,0 +1,29 @@
+{
+  "name": "altervue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AlterVue — One Website. Different Perspectives. AI-powered web accessibility testing platform.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm run dev --workspace=@altervue/api\" \"npm run dev --workspace=@altervue/web\"",
+    "dev:api": "npm run dev --workspace=@altervue/api",
+    "dev:web": "npm run dev --workspace=@altervue/web",
+    "build": "npm run build --workspace=@altervue/shared && npm run build --workspace=@altervue/simulation-engine && npm run build --workspace=@altervue/accessibility-engine && npm run build --workspace=@altervue/api && npm run build --workspace=@altervue/web",
+    "typecheck": "npm run typecheck --workspace=@altervue/shared && npm run typecheck --workspace=@altervue/simulation-engine && npm run typecheck --workspace=@altervue/accessibility-engine && npm run typecheck --workspace=@altervue/api && npm run typecheck --workspace=@altervue/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint apps packages --ext .ts,.tsx",
+    "playwright:install": "npx playwright install chromium"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

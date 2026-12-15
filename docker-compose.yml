@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    environment:
+      - MAX_CONCURRENT_SCANS=1
+    volumes:
+      - ./apps/api/data:/app/apps/api/data
+      - ./apps/api/screenshots:/app/apps/api/screenshots
+      - ./apps/api/reports:/app/apps/api/reports
