@@ -121,10 +121,10 @@ export const LandingPage: React.FC = () => {
 
       <main id="main-content">
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden border-b border-[var(--av-border)] bg-[var(--av-surface)] py-14 sm:py-20">
+        <section className="av-hero-mesh relative overflow-hidden border-b border-[var(--av-border)] bg-[var(--av-surface)] py-14 sm:py-20">
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6600]/30 bg-[#FFF7ED] px-3 py-1 text-xs font-semibold text-[#C2410C]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FF6600]/30 bg-[#FFF7ED] px-3 py-1 text-xs font-semibold text-[#C2410C] dark:bg-[#FF6600]/15 dark:text-[#FF7A1A]">
                 <EagleEmblem size={18} />
                 <span>One Website. Different Perspectives.</span>
               </div>
@@ -154,7 +154,7 @@ export const LandingPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={launching}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#FF6600] px-6 text-sm font-bold text-[#101010] shadow-sm transition-colors hover:bg-[#FF7A1A] disabled:opacity-60"
+                  className="av-btn-primary inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-sm disabled:opacity-60"
                 >
                   <span>{launching ? 'Starting...' : 'Scan Your Website'}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -182,7 +182,7 @@ export const LandingPage: React.FC = () => {
 
             {/* Interactive Before & After Comparison Slider Preview */}
             <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-[var(--av-border)] bg-[var(--av-bg)] p-4 shadow-lg">
+              <div className="av-card p-4 shadow-lg">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-[var(--av-text-muted)]">
                     Interactive Perspective Preview

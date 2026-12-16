@@ -18,7 +18,7 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--av-border)] bg-[var(--av-surface)]/95 backdrop-blur-sm">
+    <header className="av-glass sticky top-0 z-40 border-b border-[var(--av-border)]">
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
@@ -27,14 +27,14 @@ export const Navbar: React.FC = () => {
           <AlterVueLogo variant="navbar" />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 rounded-full border border-[var(--av-border)] bg-[var(--av-bg)]/80 p-1 md:flex" aria-label="Primary">
           {navLinks.map((item) => {
             const active = location.pathname === item.href;
             return item.href.startsWith('/#') ? (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-sm font-medium text-[var(--av-text-secondary)] transition-colors hover:text-[#C2410C] dark:hover:text-[#FF6600]"
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[var(--av-text-secondary)] transition-colors hover:bg-[var(--av-surface)] hover:text-[#C2410C] dark:hover:text-[#FF7A1A]"
               >
                 {item.label}
               </a>
@@ -42,10 +42,10 @@ export const Navbar: React.FC = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-all ${
                   active
-                    ? 'text-[#C2410C] dark:text-[#FF6600]'
-                    : 'text-[var(--av-text-secondary)] hover:text-[#C2410C] dark:hover:text-[#FF6600]'
+                    ? 'bg-[var(--av-surface)] text-[#C2410C] shadow-xs dark:text-[#FF7A1A]'
+                    : 'text-[var(--av-text-secondary)] hover:bg-[var(--av-surface)] hover:text-[#C2410C] dark:hover:text-[#FF7A1A]'
                 }`}
               >
                 {item.label}
@@ -54,24 +54,24 @@ export const Navbar: React.FC = () => {
           })}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--av-border)] bg-[var(--av-surface)] text-[var(--av-text)] hover:bg-[var(--av-bg-secondary)]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--av-border)] bg-[var(--av-surface)] text-[var(--av-text)] transition-colors hover:bg-[var(--av-bg-secondary)]"
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === 'dark' ? <Sun className="h-4 w-4 text-[#FFB020]" /> : <Moon className="h-4 w-4" />}
           </button>
           <Link
             to={user ? '/dashboard' : '/login'}
-            className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--av-text)] hover:bg-[var(--av-bg-secondary)]"
+            className="rounded-xl px-3.5 py-2 text-sm font-semibold text-[var(--av-text)] transition-colors hover:bg-[var(--av-bg-secondary)]"
           >
             {user ? 'Dashboard' : 'Sign In'}
           </Link>
           <Link
             to="/scan"
-            className="rounded-xl bg-[#FF6600] px-4 py-2 text-sm font-bold text-[#101010] shadow-sm transition-colors hover:bg-[#FF7A1A]"
+            className="av-btn-primary rounded-xl px-4 py-2 text-sm"
           >
             Start Free Scan
           </Link>
